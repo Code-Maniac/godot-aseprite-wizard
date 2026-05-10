@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://addons/AsepriteWizard/interface/docks/animation_tree/animation_tree_inspector_dock.gd" id="1_atdock"]
+[ext_resource type="PackedScene" path="res://addons/AsepriteWizard/interface/shared/sprite_drop_button.tscn" id="2_spdb"]
 
 [node name="animation_tree_inspector_dock" type="MarginContainer"]
 offset_right = 14.0
@@ -25,18 +26,15 @@ text = "Groups AnimationPlayer animations by direction suffix (Up/Down/Left/Righ
 autowrap_mode = 2
 modulate = Color(0.75, 0.75, 0.75, 1)
 
-[node name="sprite_path" type="HBoxContainer" parent="VBoxContainer"]
+[node name="sprite" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 
-[node name="label" type="Label" parent="VBoxContainer/sprite_path"]
+[node name="label" type="Label" parent="VBoxContainer/sprite"]
 layout_mode = 2
-text = "Sprite path:"
+text = "Sprite:"
 
-[node name="path_edit" type="LineEdit" parent="VBoxContainer/sprite_path"]
+[node name="options" parent="VBoxContainer/sprite" instance=ExtResource("2_spdb")]
 layout_mode = 2
-size_flags_horizontal = 3
-placeholder_text = ".."
-tooltip_text = "Path (relative to the AnimationTree's root) to the Sprite node that should receive flip_h / flip_v keyframes for mirrored animations."
 
 [node name="generate_button" type="Button" parent="VBoxContainer"]
 layout_mode = 2
