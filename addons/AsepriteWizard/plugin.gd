@@ -21,6 +21,7 @@ const ImportsManagerPanels = preload('interface/imports_manager/import_panels.ts
 
 const AnimatedSpriteInspectorPlugin = preload("interface/docks/animated_sprite/inspector_plugin.gd")
 const SpriteInspectorPlugin = preload("interface/docks/sprite/inspector_plugin.gd")
+const AnimationTreeInspectorPlugin = preload("interface/docks/animation_tree/inspector_plugin.gd")
 
 const tool_menu_name = "Aseprite Wizard"
 const menu_item_name = "Spritesheet Wizard Dock..."
@@ -36,6 +37,7 @@ var imports_list_panel: MarginContainer
 var export_plugin : EditorExportPlugin
 var sprite_inspector_plugin: EditorInspectorPlugin
 var animated_sprite_inspector_plugin: EditorInspectorPlugin
+var animation_tree_inspector_plugin: EditorInspectorPlugin
 
 var file_system_helper
 
@@ -50,6 +52,7 @@ func _enter_tree():
 	_setup_exporter()
 	_setup_animated_sprite_inspector_plugin()
 	_setup_sprite_inspector_plugin()
+	_setup_animation_tree_inspector_plugin()
 	_setup_file_listeners()
 
 
@@ -130,9 +133,15 @@ func _setup_animated_sprite_inspector_plugin():
 	add_inspector_plugin(animated_sprite_inspector_plugin)
 
 
+func _setup_animation_tree_inspector_plugin():
+	animation_tree_inspector_plugin = AnimationTreeInspectorPlugin.new()
+	add_inspector_plugin(animation_tree_inspector_plugin)
+
+
 func _remove_inspector_plugins():
 	remove_inspector_plugin(sprite_inspector_plugin)
 	remove_inspector_plugin(animated_sprite_inspector_plugin)
+	remove_inspector_plugin(animation_tree_inspector_plugin)
 
 
 func _remove_wizard_dock():

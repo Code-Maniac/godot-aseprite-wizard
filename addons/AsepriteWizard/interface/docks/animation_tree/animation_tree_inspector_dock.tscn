@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/AsepriteWizard/interface/docks/animation_tree/animation_tree_inspector_dock.gd" id="1_atdock"]
+
+[node name="animation_tree_inspector_dock" type="MarginContainer"]
+offset_right = 14.0
+offset_bottom = 14.0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("1_atdock")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Aseprite — Direction State Machine"
+
+[node name="hint" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Groups AnimationPlayer animations by direction suffix (Up/Down/Left/Right/H/V) into BlendSpace2D states. Re-running preserves transitions; orphaned states are kept with a warning."
+autowrap_mode = 2
+modulate = Color(0.75, 0.75, 0.75, 1)
+
+[node name="sprite_path" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="label" type="Label" parent="VBoxContainer/sprite_path"]
+layout_mode = 2
+text = "Sprite path:"
+
+[node name="path_edit" type="LineEdit" parent="VBoxContainer/sprite_path"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = ".."
+tooltip_text = "Path (relative to the AnimationTree's root) to the Sprite node that should receive flip_h / flip_v keyframes for mirrored animations."
+
+[node name="generate_button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Generate / Update State Machine"
+
+[node name="status_label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+autowrap_mode = 2
