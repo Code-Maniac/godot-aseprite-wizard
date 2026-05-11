@@ -22,10 +22,10 @@ const _GRID_ORIGIN := Vector2(100, 100)
 
 # Standard 4-direction blend point coordinates.
 const _DIR_POINTS := {
-	"Up":    Vector2(0, -1),
-	"Down":  Vector2(0,  1),
-	"Left":  Vector2(-1, 0),
-	"Right": Vector2(1,  0),
+	"Up": Vector2(0, -1),
+	"Down": Vector2(0, 1),
+	"Left": Vector2(-1, 0),
+	"Right": Vector2(1, 0),
 }
 
 
@@ -268,11 +268,11 @@ static func _filter_synthesized(names: Array) -> Array:
 	var result := []
 	for n in names:
 		if n.ends_with("Right"):
-			var base := n.substr(0, n.length() - 5)
+			var base = n.substr(0, n.length() - 5)
 			if name_set.has(base + "H"):
 				continue
 		if n.ends_with("Down"):
-			var base := n.substr(0, n.length() - 4)
+			var base = n.substr(0, n.length() - 4)
 			if name_set.has(base + "V"):
 				continue
 		result.append(n)
